@@ -68,5 +68,3 @@ def clean_up_order():
             CANCEL_ORDER_URL,
             params={"track":  order_track}
         )
-        # print(f'\n{response.status_code}')
-        # print(response.json())
