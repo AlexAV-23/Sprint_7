@@ -1,0 +1,7 @@
+BASE_URL = 'https://qa-scooter.education-services.ru/'
+COURIER_REGISTRATIONS_URL = BASE_URL + 'api/v1/courier'
+COURIER_LOGIN_URL = BASE_URL + 'api/v1/courier/login'
+ORDER_CREATION_URL = BASE_URL + 'api/v1/orders'
+ORDER_LIST_URL = BASE_URL + 'api/v1/orders'
+CANCEL_ORDER_URL = BASE_URL + 'api/v1/orders/cancel'
+GET_OREDER_BY_NUMBER = BASE_URL + 'api/v1/orders/track'
