@@ -10,15 +10,20 @@ from url import COURIER_REGISTRATIONS_URL
 @allure.suite("Создание курьера")
 class TestCreatingCourier:
 
-    @allure.title("Создание курьера возвращает логин, пароль и имя")
+    @allure.title("Создание курьера возвращает код 201")
     @allure.severity(allure.severity_level.BLOCKER)
-    def test_create_courier_returns_credentials(self, register_new_courier, clean_up_courier):
-        new_courier = register_new_courier
+    def test_create_courier_returns_code_201(self, clean_up_courier):
+        payload = {
+            "login": helpers.generate_random_string(10),
+            "password": helpers.generate_random_string(10),
+            "firstName": helpers.generate_random_string(10)
+        }
 
-        clean_up_courier.append((new_courier.get("login"), new_courier.get("password")))
+        response = requests.post(COURIER_REGISTRATIONS_URL, data=payload)
 
-        assert new_courier != {}, f"Курьер не создан: {new_courier}"
-        assert len(new_courier) == 3, f"Ожидались логин, пароль и имя: {new_courier}"
+        clean_up_courier.append((payload.get("login"), payload.get("password")))
+
+        assert response.status_code == 201, f"Курьер не создан. Ожидался код 201, получен: {response.status_code} {response.reason}"
         
 
     @allure.title("Повторное создание курьера с теми же данными возвращает код 409")
