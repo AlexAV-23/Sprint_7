@@ -59,8 +59,8 @@ class TestCreatingCourier:
         with allure.step("Отправка POST-запроса на создание курьера"):
             response = requests.post(COURIER_REGISTRATIONS_URL, data=payload)
 
-        with allure.step("Проверка кода ответа"):
-            assert response.status_code == 400
+        with allure.step("Проверка кода ответа и сообщения"):
+            assert response.status_code == 400 and response.json()['message'] == 'Недостаточно данных для создания учетной записи'
 
 
     @allure.title("Успешное создание курьера возвращает ok: true")
